@@ -40,7 +40,7 @@ const recipe = r && {
   '@context': 'https://schema.org', '@type': 'Recipe', name: d.title, description: d.description,
   author: { '@type': 'Person', name: AUTHOR }, datePublished: d.pubDate.toISOString(), ...(imgUrl ? { image: imgUrl } : {}),
   prepTime: r.prepTime, cookTime: r.cookTime, totalTime: r.totalTime, recipeYield: r.servings,
-  recipeCuisine: 'French', recipeCategory: 'Main course', keywords: d.keyword,
+  recipeCuisine: 'French', recipeCategory: r.course, keywords: d.keyword,
   ...(d.diets.length ? { suitableForDiet: d.diets.map((k) => DIETS[k].schema) } : {}),
   recipeIngredient: r.ingredients,
   recipeInstructions: r.steps.map((text) => ({ '@type': 'HowToStep', text })),

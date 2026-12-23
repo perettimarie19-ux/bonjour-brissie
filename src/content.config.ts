@@ -31,6 +31,7 @@ const blog = defineCollection({
         cookTime: z.string(),
         totalTime: z.string(),
         servings: z.string(),
+        course: z.string().default('Main course'),
         ingredients: z.array(z.string()),
         steps: z.array(z.string()),
       })

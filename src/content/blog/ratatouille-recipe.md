@@ -18,6 +18,7 @@ recipe:
   prepTime: PT25M
   cookTime: PT1H15M
   totalTime: PT1H40M
+  course: 'Side dish'
   servings: '4 to 6'
   ingredients:
     - 2 eggplants, cut into 3 cm chunks
