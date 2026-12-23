@@ -1,0 +1,56 @@
+---
+// Filters any element with [data-diets] inside the target container. Multiple choices = must match all.
+import { DIETS } from '../consts';
+interface Props { target: string; noun?: string; }
+const { target, noun = 'recipes' } = Astro.props;
+---
+<div class="filter" data-filter={target} data-noun={noun}>
+  <p class="label">What do you eat?</p>
+  <div class="chips" role="group" aria-label="Filter by diet">
+    {Object.entries(DIETS).map(([k, d]) => <button type="button" aria-pressed="false" data-diet={k}>{d.label}</button>)}
+    <button type="button" class="reset" hidden>Clear</button>
+  </div>
+  <p class="count" aria-live="polite"></p>
+</div>
+<script>
+  function init() {
+    document.querySelectorAll<HTMLElement>('[data-filter]').forEach((box) => {
+      if (box.dataset.ready) return; box.dataset.ready = '1';
+      const items = () => Array.from(document.querySelectorAll<HTMLElement>(`${box.dataset.filter} [data-diets]`));
+      const chips = Array.from(box.querySelectorAll<HTMLButtonElement>('[data-diet]'));
+      const reset = box.querySelector<HTMLButtonElement>('.reset')!;
+      const count = box.querySelector<HTMLElement>('.count')!;
+      const apply = () => {
+        const on = chips.filter((c) => c.getAttribute('aria-pressed') === 'true').map((c) => c.dataset.diet!);
+        const els = items();
+        const update = () => {
+          let shown = 0;
+          els.forEach((el) => { const ok = on.every((d) => (el.dataset.diets || '').split(' ').includes(d)); el.hidden = !ok; if (ok) shown++; });
+          reset.hidden = on.length === 0;
+          count.textContent = on.length ? (shown ? `${shown} ${box.dataset.noun} match` : `Nothing yet for this combo. More recipes are coming!`) : '';
+        };
+        // Smoothly animate cards to their new places
+        const d = document as any;
+        if (d.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          els.forEach((el, i) => (el.style.viewTransitionName = `f-${i}`));
+          d.startViewTransition(update).finished.finally(() => els.forEach((el) => (el.style.viewTransitionName = '')));
+        } else update();
+        const g = (window as any).gtag; if (g && on.length) g('event', 'diet_filter', { diets: on.join(',') });
+      };
+      chips.forEach((c) => c.addEventListener('click', () => { c.setAttribute('aria-pressed', String(c.getAttribute('aria-pressed') !== 'true')); apply(); }));
+      reset.addEventListener('click', () => { chips.forEach((c) => c.setAttribute('aria-pressed', 'false')); apply(); });
+    });
+  }
+  document.addEventListener('astro:page-load', init);
+</script>
+<style>
+  .filter { background: var(--butter); border-radius: var(--radius); padding: 18px 22px; margin-bottom: 32px; }
+  .filter .label { margin: 0 0 10px; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  button { font: inherit; font-family: var(--font-label); text-transform: uppercase; font-size: .82rem; letter-spacing: .05em; cursor: pointer; border: 1.5px solid var(--tomato); background: #fff; color: var(--tomato-dark); border-radius: 999px; padding: 8px 16px; }
+  button { transition: transform .3s cubic-bezier(.34,1.56,.64,1), background .2s, color .2s; }
+  button:hover { transform: translateY(-2px) rotate(-2deg); }
+  button[aria-pressed='true'] { background: var(--tomato); color: #fff; transform: rotate(-2deg); }
+  .reset { border-color: transparent; background: transparent; text-decoration: underline; }
+  .count { margin: 10px 0 0; font-size: .9rem; min-height: 1.4em; }
+</style>

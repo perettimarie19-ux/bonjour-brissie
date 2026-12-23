@@ -1,0 +1,76 @@
+---
+// Floating kitchen timers. Persisted across page transitions so a timer keeps running while you browse.
+---
+<div id="timer-dock" transition:persist aria-live="polite"></div>
+<script>
+  type T = { id: number; label: string; end: number; total: number; done: boolean };
+  const w = window as any;
+  if (!w.bbTimers) {
+    const timers: T[] = [];
+    let raf = 0;
+    const dock = () => document.getElementById('timer-dock')!;
+    const fmt = (ms: number) => {
+      const s = Math.max(0, Math.ceil(ms / 1000));
+      const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+      return (h ? `${h}:${String(m).padStart(2, '0')}` : `${m}`) + `:${String(sec).padStart(2, '0')}`;
+    };
+    const chime = () => {
+      try {
+        const ctx = new AudioContext();
+        [0, .25, .5].forEach((t, i) => {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.frequency.value = [880, 1175, 1568][i]; o.type = 'triangle';
+          g.gain.setValueAtTime(.0001, ctx.currentTime + t);
+          g.gain.exponentialRampToValueAtTime(.3, ctx.currentTime + t + .02);
+          g.gain.exponentialRampToValueAtTime(.0001, ctx.currentTime + t + .5);
+          o.connect(g).connect(ctx.destination); o.start(ctx.currentTime + t); o.stop(ctx.currentTime + t + .55);
+        });
+      } catch {}
+      navigator.vibrate?.([200, 100, 200, 100, 400]);
+    };
+    const render = () => {
+      const d = dock();
+      d.innerHTML = '';
+      timers.forEach((t) => {
+        const left = t.end - Date.now();
+        const el = document.createElement('div');
+        el.className = 'timer-chip' + (t.done ? ' done' : '');
+        el.style.setProperty('--p', String(t.done ? 1 : 1 - left / t.total));
+        el.innerHTML = `<span class="ring"></span><span class="txt"><b>${t.done ? "Time's up!" : fmt(left)}</b><small></small></span><button type="button" aria-label="Stop timer">×</button>`;
+        el.querySelector('small')!.textContent = t.label;
+        el.querySelector('button')!.onclick = () => { timers.splice(timers.indexOf(t), 1); render(); };
+        d.appendChild(el);
+      });
+    };
+    const tick = () => {
+      timers.forEach((t) => { if (!t.done && Date.now() >= t.end) { t.done = true; chime(); } });
+      render();
+      raf = timers.some((t) => !t.done) ? window.setTimeout(tick, 250) : 0;
+    };
+    w.bbTimers = {
+      start(seconds: number, label: string) {
+        timers.push({ id: Date.now(), label, end: Date.now() + seconds * 1000, total: seconds * 1000, done: false });
+        w.gtag?.('event', 'timer_start', { seconds, label });
+        if (!raf) tick(); else render();
+      },
+    };
+    document.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-timer]');
+      if (!b) return;
+      w.bbTimers.start(Number(b.dataset.timer), b.dataset.label || 'Timer');
+      b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+    });
+  }
+</script>
+<style is:global>
+  #timer-dock { position: fixed; right: 16px; bottom: 16px; z-index: 60; display: flex; flex-direction: column; gap: 10px; align-items: flex-end; pointer-events: none; }
+  .timer-chip { pointer-events: auto; display: flex; align-items: center; gap: 12px; background: var(--ink); color: #fff; border-radius: 999px; padding: 8px 10px 8px 8px; box-shadow: 0 10px 30px rgba(0,0,0,.25); animation: chip-in .45s cubic-bezier(.34,1.56,.64,1); }
+  .timer-chip .ring { width: 38px; height: 38px; border-radius: 50%; background: conic-gradient(var(--butter) calc(var(--p) * 360deg), rgba(255,255,255,.15) 0); mask: radial-gradient(circle, transparent 11px, #000 12px); }
+  .timer-chip .txt { display: flex; flex-direction: column; line-height: 1.15; }
+  .timer-chip b { font-family: var(--font-label); font-size: 1.05rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .timer-chip small { font-size: .72rem; opacity: .75; max-width: 22ch; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .timer-chip button { background: rgba(255,255,255,.12); color: #fff; border: 0; width: 30px; height: 30px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; }
+  .timer-chip.done { background: var(--tomato); animation: shake .5s ease-in-out 3; }
+  @keyframes chip-in { from { opacity: 0; transform: translateY(20px) scale(.8); } }
+  @keyframes shake { 25% { transform: rotate(-4deg); } 75% { transform: rotate(4deg); } }
+</style>

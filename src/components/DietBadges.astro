@@ -1,0 +1,16 @@
+---
+import { DIETS, type DietKey } from '../consts';
+interface Props { diets: DietKey[]; size?: 'small' | 'large'; }
+const { diets, size = 'small' } = Astro.props;
+---
+{diets.length > 0 && (
+  <ul class={`diets ${size}`} aria-label="Suitable for">
+    {diets.map((d) => <li title={DIETS[d].label}><abbr title={DIETS[d].label}>{DIETS[d].short}</abbr><span>{DIETS[d].label}</span></li>)}
+  </ul>
+)}
+<style>
+  .diets { list-style: none; padding: 0; margin: 0; display: flex; gap: 6px; flex-wrap: wrap; }
+  li { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-label); font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; background: var(--pistachio-light); color: #3d4a12; border-radius: 999px; padding: 3px 10px 3px 3px; }
+  abbr { text-decoration: none; background: #fff; border-radius: 999px; padding: 1px 6px; font-weight: 500; }
+  .large li { font-size: .85rem; padding: 5px 14px 5px 5px; }
+</style>

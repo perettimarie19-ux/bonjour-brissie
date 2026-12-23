@@ -1,0 +1,69 @@
+:root {
+  --ink: #2b1714;
+  --ink-soft: #5c3f39;
+  --paper: #fffaf0;
+  --butter: #fbe38f;
+  --butter-light: #fdf1c7;
+  --tomato: #e3261c;
+  --tomato-dark: #b81b13;
+  --pink: #f5a9c1;
+  --pink-light: #fbd8e3;
+  --pistachio: #a8bd5c;
+  --pistachio-light: #e6edc8;
+  --radius: 22px;
+  --max: 1120px;
+  --font-title: 'Archivo Black', 'Arial Black', sans-serif;
+  --font-label: 'DM Mono', ui-monospace, monospace;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --checker: repeating-conic-gradient(var(--pink) 0 25%, #fff 0 50%) 0 0 / 28px 28px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: var(--font-body); color: var(--ink); background: var(--paper); line-height: 1.65; font-size: 17px; }
+img { max-width: 100%; height: auto; }
+a { color: var(--tomato-dark); text-underline-offset: 3px; text-decoration-thickness: 2px; }
+a:hover { color: var(--tomato); }
+h1, h2, h3, h4 { overflow-wrap: break-word; font-family: var(--font-title); font-weight: 400; line-height: 1.05; letter-spacing: -0.01em; margin: 0 0 0.5em; color: var(--tomato); text-transform: uppercase; }
+h1 { font-size: clamp(2.4rem, 6vw, 4.4rem); }
+h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); margin-top: 1.8em; }
+h3 { font-size: 1.2rem; margin-top: 1.5em; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+.label { font-family: var(--font-label); font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.85rem; color: var(--tomato-dark); }
+/* the little oval stickers */
+.sticker { display: inline-block; font-family: var(--font-label); font-size: 0.85rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; color: var(--tomato-dark); background: var(--pink-light); border: 1.5px solid var(--tomato); border-radius: 50%; padding: 10px 20px; line-height: 1.2; text-align: center; }
+.checker { background: var(--checker); }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 16px; top: 16px; background: var(--ink); color: #fff; padding: 8px 12px; z-index: 10; }
+.btn { display: inline-block; background: var(--tomato); color: #fff; text-decoration: none; padding: 13px 24px; border-radius: 999px; font-family: var(--font-label); font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.9rem; border: 2px solid var(--tomato); }
+.btn:hover { background: var(--tomato-dark); border-color: var(--tomato-dark); color: #fff; }
+.btn.ghost { background: transparent; color: var(--tomato-dark); }
+.btn.ghost:hover { background: var(--pink-light); color: var(--tomato-dark); }
+.pill { display: inline-block; font-family: var(--font-label); font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; padding: 4px 12px; border-radius: 999px; background: var(--pink-light); color: var(--tomato-dark); text-decoration: none; border: 1.5px solid var(--tomato); }
+.grid { display: grid; gap: 28px; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
+section { padding: 56px 0; }
+:focus-visible { outline: 3px solid var(--tomato); outline-offset: 2px; }
+
+/* ---------- Motion ---------- */
+html { scroll-behavior: smooth; }
+::selection { background: var(--pink); color: var(--ink); }
+.btn { transition: transform .25s cubic-bezier(.34,1.56,.64,1), background .2s, box-shadow .25s; }
+.btn:hover { transform: translateY(-2px) rotate(-1deg); box-shadow: 4px 4px 0 var(--ink); }
+.btn:active { transform: translateY(1px); box-shadow: none; }
+.sticker { transition: transform .35s cubic-bezier(.34,1.56,.64,1); }
+
+/* Elements gently rise in as they enter the screen (modern browsers only, no JS) */
+@supports (animation-timeline: view()) {
+  .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+  @keyframes rise { from { opacity: 0; transform: translateY(40px) scale(.97); } }
+}
+
+/* Page transitions */
+::view-transition-old(root) { animation: 260ms cubic-bezier(.4,0,1,1) both page-out; }
+::view-transition-new(root) { animation: 420ms cubic-bezier(0,0,.2,1) 80ms both page-in; }
+::view-transition-group(*) { animation-duration: 480ms; animation-timing-function: cubic-bezier(.65,0,.35,1); }
+@keyframes page-out { to { opacity: 0; transform: scale(.985); } }
+@keyframes page-in { from { opacity: 0; transform: translateY(18px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

@@ -1,0 +1,11 @@
+---
+const { photo } = Astro.props;
+---
+<p class="credit">
+  Photo <a href={photo.source} rel="noopener" target="_blank">@{photo.credit}</a>
+  · {photo.licenseUrl ? <a href={photo.licenseUrl} rel="noopener license" target="_blank">{photo.license}</a> : photo.license} · via Wikimedia Commons
+</p>
+<style>
+  .credit { font-family: var(--font-label); font-size: .68rem; text-transform: uppercase; letter-spacing: .05em; margin: 8px 0 0; color: var(--ink-soft); }
+  .credit a { color: inherit; }
+</style>

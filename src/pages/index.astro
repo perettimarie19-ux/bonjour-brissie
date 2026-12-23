@@ -1,0 +1,256 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+import DietFilter from '../components/DietFilter.astro';
+import { getPosts } from '../lib';
+import { CATEGORIES, SITE_TITLE, SITE_DESCRIPTION, url } from '../consts';
+const posts = await getPosts();
+const withPhoto = posts.filter((p) => p.data.photo);
+const recipes = posts.filter((p) => p.data.category === 'recipes');
+const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_TITLE, description: SITE_DESCRIPTION, url: new URL(url(), Astro.site).href, inLanguage: 'en-AU' };
+const letters = (w: string) => [...w].map((c, i) => ({ c, i }));
+const words = ['Aussie kitchens', 'vegans', 'coeliacs', '30-degree Christmases', 'lazy Sundays'];
+const marquee = ['Confit de canard', 'Ratatouille', 'Bûche glacée', 'Galette des rois', 'Crêpes', 'Gluten-free', 'Vegan', "G'day", 'Bonjour', 'Oysters', 'Mignonette'];
+---
+<Base jsonLd={jsonLd}>
+  <section class="hero">
+    <div class="checker-side" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <p class="label fade" style="--d: 0">G'day, et bonjour !</p>
+        <h1 aria-label="French food for Aussie kitchens">
+          <span class="line" aria-hidden="true">{letters('French').map(({ c, i }) => <span class="ch" style={`--i:${i}`}>{c}</span>)}</span>
+          <span class="line" aria-hidden="true">{letters('food').map(({ c, i }) => <span class="ch" style={`--i:${i + 6}`}>{c}</span>)}</span>
+          <span class="for" aria-hidden="true">for <span class="rot"><span class="rot-in">{[...words, words[0]].map((w) => <span>{w}</span>)}</span></span></span>
+        </h1>
+        <p class="lead fade" style="--d: 6">Recipes and traditions from south-west France, adapted to Australian seasons, local shops and the way you eat.</p>
+        <p class="ctas fade" style="--d: 8"><a class="btn" href={url('category/recipes/')}>Browse the recipes</a> <a class="btn ghost" href={url('about/')}>Who's cooking?</a></p>
+      </div>
+      <div class="frame-wrap fade" style="--d: 4">
+        <div class="frame" data-flipper>
+          {withPhoto.map((p, k) => (
+            <a class="slide" class:list={{ on: k === 0 }} href={url(`blog/${p.id}/`)}>
+              <Image src={p.data.photo!.src} alt={p.data.photo!.alt} widths={[500, 800]} sizes="(max-width: 800px) 80vw, 380px" loading={k === 0 ? 'eager' : 'lazy'} />
+              <span class="tag">{p.data.cover}</span>
+            </a>
+          ))}
+        </div>
+        <button type="button" class="sticker drag s1" data-drag>Yum !</button>
+        <button type="button" class="sticker drag s2" data-drag>Gluten-free<br />options</button>
+        <button type="button" class="sticker drag s3" data-drag>Made in<br />Brissie</button>
+        <p class="hint" aria-hidden="true">psst… drag the stickers</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="track" data-marquee>
+      {[0, 1].map(() => <div class="run">{marquee.map((m, k) => <span class={`m${k % 3}`}>{m}</span>)}</div>)}
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Latest from the kitchen</h2>
+        <a class="btn ghost" href={url('blog/')}>See all posts</a>
+      </div>
+      <DietFilter target="#latest" noun="posts" />
+      <div class="grid" id="latest">{posts.slice(0, 6).map((post) => <div class="reveal"><PostCard post={post} /></div>)}</div>
+    </div>
+  </section>
+
+  <section class="dinner">
+    <div class="wrap dinner-grid">
+      <div>
+        <p class="label">Can't decide?</p>
+        <h2>What's for dinner tonight?</h2>
+        <p>Let the plate choose a French recipe for you.</p>
+        <button type="button" class="btn" data-spin>Spin the plate</button>
+      </div>
+      <div class="plate-zone">
+        <div class="plate" data-plate><span data-plate-text>?</span></div>
+        <a class="plate-link" data-plate-link hidden>Let's cook it</a>
+      </div>
+    </div>
+    <script type="application/json" data-recipes set:html={JSON.stringify(recipes.map((p) => ({ name: p.data.cover ?? p.data.title, href: url(`blog/${p.id}/`) })))} />
+  </section>
+
+  <section class="cats">
+    <div class="wrap grid">
+      {Object.entries(CATEGORIES).map(([k, c]) => (
+        <a class="cat reveal" href={url(`category/${k}/`)}><h3>{c.label}</h3><p>{c.blurb}</p><span class="arrow" aria-hidden="true">→</span></a>
+      ))}
+      <a class="cat reveal" href={url('eat-out/')}><h3>Eat out</h3><p>French places in Brisbane, filtered by what you eat.</p><span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</Base>
+
+<script>
+  function init() {
+    // Photo flipper
+    const frame = document.querySelector<HTMLElement>('[data-flipper]');
+    const w = window as any;
+    clearInterval(w.__bbFlip);
+    if (frame) {
+      const slides = [...frame.querySelectorAll<HTMLElement>('.slide')];
+      let k = 0, paused = false;
+      frame.addEventListener('pointerenter', () => (paused = true));
+      frame.addEventListener('pointerleave', () => (paused = false));
+      if (slides.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        w.__bbFlip = setInterval(() => {
+          if (paused || document.hidden) return;
+          slides[k].classList.remove('on'); slides[k].classList.add('out');
+          const old = slides[k]; setTimeout(() => old.classList.remove('out'), 900);
+          k = (k + 1) % slides.length; slides[k].classList.add('on');
+        }, 3200);
+      }
+    }
+
+    // Draggable stickers with a springy drop
+    document.querySelectorAll<HTMLElement>('[data-drag]').forEach((el) => {
+      let sx = 0, sy = 0, ox = 0, oy = 0, drag = false;
+      const base = getComputedStyle(el).rotate;
+      el.addEventListener('pointerdown', (e) => {
+        drag = true; el.setPointerCapture(e.pointerId); sx = e.clientX - ox; sy = e.clientY - oy;
+        el.classList.add('held'); document.querySelector('.hint')?.classList.add('gone');
+      });
+      el.addEventListener('pointermove', (e) => {
+        if (!drag) return;
+        const nx = e.clientX - sx, ny = e.clientY - sy;
+        const tilt = Math.max(-20, Math.min(20, (nx - ox) * 1.5));
+        ox = nx; oy = ny;
+        el.style.translate = `${ox}px ${oy}px`; el.style.rotate = `${tilt}deg`;
+      });
+      const drop = () => {
+        if (!drag) return; drag = false; el.classList.remove('held');
+        el.style.rotate = base;
+        el.animate([{ scale: '1.15' }, { scale: '.92' }, { scale: '1' }], { duration: 450, easing: 'cubic-bezier(.34,1.56,.64,1)' });
+      };
+      el.addEventListener('pointerup', drop); el.addEventListener('pointercancel', drop);
+    });
+
+    // Marquee speeds up while you scroll
+    const track = document.querySelector<HTMLElement>('[data-marquee]');
+    const anim = track?.getAnimations()[0];
+    if (anim) {
+      let last = scrollY, rate = 1;
+      const loop = () => {
+        if (!document.contains(track!)) return;
+        const v = Math.abs(scrollY - last); last = scrollY;
+        rate += (1 + Math.min(v, 80) / 8 - rate) * 0.1;
+        anim.playbackRate = rate;
+        requestAnimationFrame(loop);
+      };
+      requestAnimationFrame(loop);
+    }
+
+    // Spin the plate
+    const spin = document.querySelector<HTMLButtonElement>('[data-spin]');
+    if (spin) {
+      const list: { name: string; href: string }[] = JSON.parse(document.querySelector('[data-recipes]')!.textContent!);
+      const plate = document.querySelector<HTMLElement>('[data-plate]')!;
+      const text = document.querySelector<HTMLElement>('[data-plate-text]')!;
+      const link = document.querySelector<HTMLAnchorElement>('[data-plate-link]')!;
+      let turns = 0, last = -1;
+      spin.addEventListener('click', () => {
+        let pick = Math.floor(Math.random() * list.length);
+        if (list.length > 1 && pick === last) pick = (pick + 1) % list.length;
+        last = pick; turns += 3;
+        link.hidden = true; text.textContent = '…';
+        plate.animate([{ rotate: `${(turns - 3) * 360}deg` }, { rotate: `${turns * 360}deg` }], { duration: 1400, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' })
+          .finished.then(() => {
+            text.textContent = list[pick].name;
+            text.animate([{ scale: '.3', opacity: 0 }, { scale: '1.1' }, { scale: '1', opacity: 1 }], { duration: 500, easing: 'cubic-bezier(.34,1.56,.64,1)' });
+            link.href = list[pick].href; link.hidden = false;
+          });
+        w.gtag?.('event', 'spin_the_plate');
+      });
+    }
+  }
+  document.addEventListener('astro:page-load', init);
+</script>
+
+<style>
+  .hero { position: relative; background: var(--butter); padding: 56px 0 80px; overflow: hidden; }
+  .checker-side { position: absolute; left: 0; top: 0; bottom: 0; width: 44px; background: var(--checker); background-size: 44px 44px; animation: slide-down 12s linear infinite; }
+  @keyframes slide-down { to { background-position: 0 440px; } }
+  .hero-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center; padding-left: 64px; }
+  h1 { font-size: clamp(3.4rem, 9vw, 7rem); line-height: .86; margin-bottom: .35em; }
+  .line { display: block; }
+  .ch { display: inline-block; animation: drop .8s cubic-bezier(.34,1.56,.64,1) both; animation-delay: calc(var(--i) * 45ms + 100ms); }
+  .ch { transition: translate .35s cubic-bezier(.34,1.56,.64,1), rotate .35s cubic-bezier(.34,1.56,.64,1), color .2s; }
+  .ch:hover { translate: 0 -12%; rotate: -8deg; color: var(--tomato-dark); }
+  @keyframes drop { from { transform: translateY(-120%) rotate(-12deg); opacity: 0; } }
+  .for { display: flex; gap: .3em; font-size: clamp(1.2rem, 2.6vw, 2rem); color: var(--ink); margin-top: .35em; line-height: 1.15; animation: fade-up .6s .7s both; }
+  .rot { display: inline-block; height: 1.15em; overflow: hidden; color: var(--tomato); }
+  .rot-in { display: flex; flex-direction: column; animation: words 12.5s cubic-bezier(.7,0,.3,1) infinite 1.5s; }
+  .rot-in span { height: 1.15em; white-space: nowrap; }
+  @keyframes words {
+    0%, 16% { transform: translateY(0); } 20%, 36% { transform: translateY(-1.15em); } 40%, 56% { transform: translateY(-2.3em); }
+    60%, 76% { transform: translateY(-3.45em); } 80%, 96% { transform: translateY(-4.6em); } 100% { transform: translateY(-5.75em); }
+  }
+  .fade { animation: fade-up .7s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--d) * 90ms + 200ms); }
+  @keyframes fade-up { from { opacity: 0; transform: translateY(24px); } }
+  .lead { font-size: 1.15rem; max-width: 38ch; }
+  .ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+
+  .frame-wrap { position: relative; justify-self: center; width: 100%; max-width: 390px; }
+  .frame { position: relative; aspect-ratio: 4/5; border: 14px solid var(--pink); background: var(--pink); transform: rotate(2.5deg); box-shadow: 12px 12px 0 var(--tomato); overflow: hidden; perspective: 900px; }
+  .slide { position: absolute; inset: 0; opacity: 0; transform: scale(1.12); transition: opacity .9s ease, transform 3.6s ease-out; }
+  .slide.on { opacity: 1; transform: scale(1); z-index: 1; }
+  .slide.out { opacity: 0; transform: scale(.96); }
+  .slide :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tag { position: absolute; left: 14px; bottom: 14px; font-family: var(--font-title); text-transform: uppercase; background: var(--tomato); color: var(--butter); padding: 6px 12px 4px; border-radius: 8px; font-size: 1.3rem; transform: rotate(-3deg); }
+  .drag { position: absolute; z-index: 3; cursor: grab; touch-action: none; user-select: none; font: inherit; font-family: var(--font-label); font-size: .85rem; text-transform: uppercase; }
+  .drag.held { cursor: grabbing; scale: 1.12; box-shadow: 0 14px 24px rgba(43,23,20,.25); transition: none; z-index: 4; }
+  .s1 { top: 4%; right: -10%; rotate: 10deg; }
+  .s2 { bottom: 18%; left: -16%; rotate: -8deg; }
+  .s3 { bottom: -5%; right: 2%; rotate: 5deg; background: var(--butter); }
+  .hint { position: absolute; bottom: -54px; left: 0; right: 0; text-align: center; font-family: var(--font-label); font-size: .75rem; text-transform: uppercase; color: var(--tomato-dark); transition: opacity .4s; animation: fade-up .6s 2s both; }
+  .hint.gone { opacity: 0; }
+
+  .marquee { background: var(--tomato); border-block: 2px solid var(--ink); overflow: hidden; padding: 14px 0; transform: rotate(-1.2deg); margin: -16px -10px 0; position: relative; z-index: 2; }
+  .track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
+  .run { display: flex; gap: 22px; padding-right: 22px; }
+  .run span { font-family: var(--font-title); text-transform: uppercase; font-size: 1.6rem; white-space: nowrap; display: flex; align-items: center; gap: 22px; }
+  .run span::after { content: '✳'; font-size: .9em; color: var(--pink); }
+  .m0 { color: var(--butter); } .m1 { color: #fff; } .m2 { color: var(--pink-light); }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  .sec-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+  .sec-head h2 { margin: 0; }
+  .grid > .reveal { display: flex; }
+  .grid > .reveal > :global(*) { flex: 1; }
+  .grid > .reveal:has(> [hidden]) { display: none; }
+
+  .dinner { background: var(--pink-light); border-block: 2px solid var(--tomato); }
+  .dinner-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  .dinner h2 { margin-top: 0; }
+  .dinner .btn { cursor: pointer; margin-top: 8px; }
+  .plate-zone { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+  .plate { width: min(300px, 70vw); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle, #fff 0 55%, var(--pink) 55.5% 57%, #fff 57.5% 66%, var(--tomato) 66.5% 68%, #fff 68.5%); box-shadow: 0 18px 40px rgba(184,27,19,.2), inset 0 0 0 10px #fff; border: 2px solid var(--tomato); }
+  .plate span { font-family: var(--font-title); text-transform: uppercase; color: var(--tomato); font-size: 1.6rem; text-align: center; max-width: 60%; line-height: 1; }
+  .plate-link { font-family: var(--font-label); text-transform: uppercase; letter-spacing: .06em; font-size: .85rem; }
+  .plate-link::after { content: ' →'; }
+
+  .cats { background: var(--butter-light); }
+  .cat { position: relative; display: block; background: #fff; border: 2px solid var(--tomato); border-radius: var(--radius); padding: 26px 26px 48px; text-decoration: none; color: var(--ink); transition: transform .4s cubic-bezier(.34,1.56,.64,1), box-shadow .3s, background .3s; }
+  .cat h3 { margin-top: 0; }
+  .cat p { margin: 0; color: var(--ink-soft); }
+  .cat .arrow { position: absolute; right: 22px; bottom: 14px; font-size: 1.6rem; color: var(--tomato); transition: transform .4s cubic-bezier(.34,1.56,.64,1); }
+  .cat:hover { transform: translateY(-4px) rotate(-.8deg); box-shadow: 8px 8px 0 var(--tomato); background: var(--pink-light); }
+  .cat:hover .arrow { transform: translateX(8px); }
+
+  @media (max-width: 800px) {
+    .hero { padding: 36px 0 90px; }
+    .hero-grid { grid-template-columns: 1fr; padding-left: 32px; gap: 56px; }
+    h1 { font-size: clamp(3rem, 16vw, 4.4rem); }
+    .frame-wrap { max-width: 270px; }
+    .s1 { right: -6%; } .s2 { left: -10%; }
+    .checker-side { width: 22px; background-size: 22px 22px; }
+    .dinner-grid { grid-template-columns: 1fr; text-align: center; }
+    .run span { font-size: 1.2rem; }
+  }
+</style>

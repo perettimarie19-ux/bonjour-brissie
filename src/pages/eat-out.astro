@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import DietFilter from '../components/DietFilter.astro';
+import DietBadges from '../components/DietBadges.astro';
+import { places } from '../data/places';
+import { url } from '../consts';
+const suburbs = [...new Set(places.map((p) => p.suburb))].sort();
+---
+<Base title="Eat out: French food in Brisbane, by diet" description="French bakeries, cafés and restaurants in Brisbane, filtered by what you eat: vegan, vegetarian, gluten-free or dairy-free. Every place visited in person.">
+  <section class="head"><div class="wrap">
+    <p class="label">Eat out in Brissie</p>
+    <h1>French food in Brisbane, filtered by what you eat</h1>
+    <p class="lead">Vegan? Coeliac? Avoiding dairy? Pick your diet and see only the places that work for you.</p>
+    <p class="promise"><span class="sticker">Visited<br />for real</span> Every address here is somewhere I've eaten myself. No paid listings, no copy-pasted lists.</p>
+  </div></section>
+  <section><div class="wrap">
+    <DietFilter target="#places" noun="places" />
+    {places.length > 0 ? (
+      <div class="grid" id="places">
+        {places.map((p) => (
+          <article class="place" data-diets={p.diets.join(' ')}>
+            <p class="meta"><span class="pill">{p.kind}</span> {p.suburb}</p>
+            <h2>{p.website ? <a href={p.website} rel="noopener">{p.name}</a> : p.name}</h2>
+            <p>{p.review}</p>
+            <DietBadges diets={p.diets} />
+          </article>
+        ))}
+      </div>
+    ) : (
+      <div class="empty" id="places">
+        <h2>The first addresses are on their way</h2>
+        <p>I'm moving to Brisbane soon, and I only want to recommend places I've actually tried. In the meantime, all my <a href={url('category/recipes/')}>recipes</a> are tagged too, so you can filter them the same way.</p>
+      </div>
+    )}
+    {suburbs.length > 0 && <p class="small">Suburbs covered: {suburbs.join(', ')}</p>}
+  </div></section>
+  <section class="note"><div class="wrap">
+    <h2>A note on gluten-free</h2>
+    <p>Coeliac Australia estimates that about 1 in 70 Australians has coeliac disease, and many more avoid gluten for other reasons. "Gluten-free" on a menu doesn't always mean safe for coeliacs, because of cross-contamination in the kitchen. If it matters for your health, always check with the staff.</p>
+  </div></section>
+</Base>
+<style>
+  .head { background: var(--pink-light); border-bottom: 2px solid var(--tomato); }
+  .lead { font-size: 1.2rem; max-width: 52ch; }
+  .promise { display: flex; align-items: center; gap: 16px; max-width: 60ch; }
+  .promise .sticker { flex-shrink: 0; transform: rotate(-6deg); background: var(--butter); }
+  .place { background: #fff; border: 2px solid var(--pink); border-radius: var(--radius); padding: 22px; }
+  .place[hidden] { display: none; }
+  .place h2 { font-size: 1.3rem; margin: 8px 0; }
+  .meta { margin: 0; font-size: .9rem; display: flex; gap: 8px; align-items: center; }
+  .empty { border: 2px dashed var(--tomato); border-radius: var(--radius); padding: 32px; background: #fff; }
+  .empty h2 { margin-top: 0; font-size: 1.5rem; }
+  .note { background: var(--butter-light); }
+  .note h2 { margin-top: 0; }
+  .note p { max-width: 70ch; }
+  .small { font-size: .9rem; color: var(--ink-soft); }
+</style>

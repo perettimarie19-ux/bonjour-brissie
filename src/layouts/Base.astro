@@ -1,0 +1,98 @@
+---
+import '../styles/global.css';
+import Analytics from '../components/Analytics.astro';
+import { ClientRouter } from 'astro:transitions';
+import TimerDock from '../components/TimerDock.astro';
+import { SITE_TITLE, SITE_TAGLINE, SITE_DESCRIPTION, CATEGORIES, url } from '../consts';
+
+interface Props { title?: string; description?: string; type?: 'website' | 'article'; jsonLd?: object | object[]; progress?: boolean; }
+const { title, description = SITE_DESCRIPTION, type = 'website', jsonLd, progress = false } = Astro.props;
+const fullTitle = title ? `${title} | ${SITE_TITLE}` : `${SITE_TITLE} | ${SITE_TAGLINE}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+    <link rel="sitemap" href={url('sitemap-index.xml')} />
+    <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={url('rss.xml')} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={SITE_TITLE} />
+    <meta property="og:locale" content="en_AU" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#fbe38f" />
+    <ClientRouter />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@500&family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+    {ld.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
+    <Analytics />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    {progress && <div class="progress" aria-hidden="true"></div>}
+    <header class="site-header" transition:name="site-header">
+      <div class="wrap bar">
+        <a class="logo" href={url()}><b>Bonjour</b><span>Brissie</span></a>
+        <nav aria-label="Main">
+          <a href={url('blog/')} aria-current={path.endsWith('/blog/') ? 'page' : undefined}>All posts</a>
+          {Object.entries(CATEGORIES).map(([k, c]) => (
+            <a href={url(`category/${k}/`)} aria-current={path.includes(`/category/${k}/`) ? 'page' : undefined}>{c.label}</a>
+          ))}
+          <a href={url('eat-out/')} aria-current={path.includes('/eat-out/') ? 'page' : undefined}>Eat out</a>
+          <a href={url('about/')} aria-current={path.includes('/about/') ? 'page' : undefined}>About</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" transition:animation="none"><slot /></main>
+    <TimerDock />
+    <footer class="site-footer">
+      <div class="wrap">
+        <p class="logo">Bonjour<span>Brissie</span></p>
+        <p>{SITE_TAGLINE}. French recipes and traditions for Australian kitchens.</p>
+        <p class="small"><a href={url('rss.xml')}>RSS</a> · <a href={url('about/')}>About</a> · © {new Date().getFullYear()} Marie Peretti</p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .site-header { position: sticky; top: 0; background: var(--paper); z-index: 5; border-bottom: 2px solid var(--tomato); }
+  .site-header::before { content: ''; display: block; height: 10px; background: var(--checker); background-size: 20px 20px; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 12px; padding-bottom: 12px; flex-wrap: wrap; }
+  .logo { font-family: var(--font-title); font-size: 1.5rem; color: var(--tomato); text-decoration: none; text-transform: uppercase; line-height: .9; margin: 0; display: inline-flex; flex-direction: column; }
+  .logo b { font-weight: 400; display: inline-block; transition: transform .35s cubic-bezier(.34,1.56,.64,1); }
+  .logo:hover b { transform: rotate(-4deg) scale(1.06); }
+  .logo span { font-family: var(--font-label); font-size: .55em; letter-spacing: .3em; color: var(--ink); }
+  nav { display: flex; gap: 4px; flex-wrap: wrap; }
+  nav a { text-decoration: none; color: var(--ink); font-family: var(--font-label); text-transform: uppercase; letter-spacing: .05em; font-size: .8rem; padding: 7px 12px; border-radius: 999px; border: 1.5px solid transparent; }
+  nav a:hover, nav a[aria-current] { border-color: var(--tomato); background: var(--pink-light); color: var(--tomato-dark); }
+  @media (max-width: 760px) {
+    .bar { flex-wrap: nowrap; gap: 10px; padding-top: 8px; padding-bottom: 8px; }
+    .logo { font-size: 1.2rem; flex-shrink: 0; }
+    nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; mask-image: linear-gradient(90deg, #000 85%, transparent); padding-right: 24px; }
+    nav::-webkit-scrollbar { display: none; }
+    nav a { white-space: nowrap; font-size: .74rem; padding: 6px 10px; }
+  }
+  .site-footer { background: var(--tomato); color: #fff; padding: 48px 0; margin-top: 64px; position: relative; }
+  .site-footer::before { content: ''; position: absolute; top: -14px; left: 0; right: 0; height: 14px; background: var(--checker); background-size: 28px 28px; }
+  .site-footer .logo { color: var(--butter); }
+  .site-footer .logo span { color: #fff; }
+  .site-footer a { color: #fff; }
+  .small { font-size: .85rem; opacity: .9; }
+  .progress { position: fixed; top: 0; left: 0; right: 0; height: 6px; z-index: 20; background: var(--tomato); transform-origin: 0 50%; transform: scaleX(0); }
+  @supports (animation-timeline: scroll()) {
+    .progress { animation: grow linear both; animation-timeline: scroll(root); }
+  }
+  @keyframes grow { to { transform: scaleX(1); } }
+</style>

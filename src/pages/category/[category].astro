@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import DietFilter from '../../components/DietFilter.astro';
+import { getPosts } from '../../lib';
+import { CATEGORIES, type CategoryKey } from '../../consts';
+export function getStaticPaths() {
+  return Object.keys(CATEGORIES).map((category) => ({ params: { category } }));
+}
+const key = Astro.params.category as CategoryKey;
+const cat = CATEGORIES[key];
+const posts = (await getPosts()).filter((p) => p.data.category === key);
+---
+<Base title={cat.label} description={cat.blurb}>
+  <section><div class="wrap">
+    <h1>{cat.label}</h1>
+    <p class="lead">{cat.blurb}</p>
+    {key === 'recipes' && <DietFilter target="#list" />}
+    {posts.length ? <div class="grid" id="list">{posts.map((post) => <PostCard post={post} />)}</div> : <p>First post coming soon.</p>}
+  </div></section>
+</Base>
+<style>.lead { font-size: 1.15rem; color: var(--ink-soft); max-width: 60ch; margin-bottom: 32px; }</style>

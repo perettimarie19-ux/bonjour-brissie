@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { AUTHOR, PORTFOLIO_URL, url } from '../consts';
+const person = { '@context': 'https://schema.org', '@type': 'Person', name: AUTHOR, jobTitle: 'Digital marketer', url: PORTFOLIO_URL };
+---
+<Base title="About" description="Who's behind Bonjour Brissie: Marie, a French digital marketer moving to Brisbane, sharing French recipes and the marketing behind the blog." jsonLd={person}>
+  <section><div class="wrap narrow">
+    <p class="label">Enchantée !</p>
+    <h1>Hi, I'm Marie.</h1>
+    <p class="lead">I'm French, I'm a digital marketer, and I'm moving to Brisbane.</p>
+    <p>I live in south-west France, not far from the Périgord, where duck, walnuts and truffles are part of everyday conversation. I've also worked on the marketing of a Périgord gourmet hamper business, so French food is both my comfort zone and part of my job.</p>
+    <p>I already spent four months in Australia (and pulled a lot of pints in a pub in Canberra). Ever since, I've wanted to come back. While I get ready to move to Brisbane, this blog is my way of bringing the two together: French recipes and traditions, rewritten for Australian seasons, shops and kitchens.</p>
+    <h2>Why "Behind the blog"?</h2>
+    <p>Because this site is also a live marketing project. I'm building it the way I'd build a brand for a client: keyword research, on-page SEO, Google Analytics 4 tracking, Search Console, and small Google Ads tests. In the <a href={url('category/behind-the-blog/')}>Behind the blog</a> section I share the strategy and the real numbers, good or bad.</p>
+    <p>If you're hiring a digital marketer in Brisbane, have a look at <a href={PORTFOLIO_URL} data-track="portfolio_click">my portfolio</a>. I'd love to have a chat (over a coffee, or a croissant).</p>
+    <p class="ctas"><a class="btn" href={url('category/recipes/')}>Start with a recipe</a> <a class="btn ghost" href={PORTFOLIO_URL} data-track="portfolio_click">My portfolio</a></p>
+  </div></section>
+</Base>
+<style>
+  .narrow { max-width: 760px; }
+  .lead { font-size: 1.3rem; font-family: var(--font-title); font-weight: 600; color: var(--ink); text-transform: none; }
+  .ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
+</style>

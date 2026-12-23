@@ -1,0 +1,43 @@
+---
+import { Image } from 'astro:assets';
+import { CATEGORIES, url } from '../consts';
+import DietBadges from './DietBadges.astro';
+const { post } = Astro.props;
+const d = post.data;
+const date = d.pubDate.toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' });
+const href = url(`blog/${post.id}/`);
+---
+<article class={`card ${d.colour}`} data-diets={d.diets.join(' ')} data-id={post.id}>
+  <a href={href} class="cover" aria-hidden="true" tabindex="-1" transition:name={`cover-${post.id}`}>
+    {d.photo && <Image src={d.photo.src} alt="" widths={[400, 700]} sizes="(max-width: 700px) 100vw, 380px" loading="lazy" />}
+    <span class="big">{d.cover ?? d.keyword}</span>
+  </a>
+  <div class="body">
+    <p class="meta"><a class="pill" href={url(`category/${d.category}/`)}>{CATEGORIES[d.category].label}</a> <time datetime={d.pubDate.toISOString()}>{date}</time></p>
+    <h3><a href={href}>{d.title}</a></h3>
+    <p>{d.description}</p>
+    <DietBadges diets={d.diets} />
+  </div>
+</article>
+<style>
+  .card { border-radius: var(--radius); overflow: hidden; background: #fff; border: 2px solid var(--pink); display: flex; flex-direction: column; transition: transform .45s cubic-bezier(.34,1.56,.64,1), box-shadow .3s; }
+  .card[hidden] { display: none; }
+  .card:hover { transform: translateY(-6px) rotate(-.6deg); box-shadow: 8px 8px 0 var(--pink); }
+  .cover { position: relative; display: flex; align-items: flex-end; height: 220px; padding: 16px; text-decoration: none; overflow: hidden; }
+  .cover :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+  .card:hover .cover :global(img) { transform: scale(1.07); }
+  .big { position: relative; font-family: var(--font-title); text-transform: uppercase; font-size: 1.9rem; line-height: .95; max-width: 90%; transition: transform .45s cubic-bezier(.34,1.56,.64,1); }
+  .cover:has(img) .big { background: var(--tomato); color: var(--butter); padding: 6px 12px 4px; border-radius: 8px; transform: rotate(-2deg); font-size: 1.5rem; }
+  .card:hover .big { transform: rotate(-4deg) scale(1.05); }
+  .tomato .cover { background: var(--tomato) repeating-linear-gradient(90deg, transparent 0 26px, rgba(255,255,255,.08) 26px 52px); color: var(--butter); }
+  .pink .cover { background: var(--checker); color: var(--tomato); }
+  .pink .big { background: var(--paper); padding: 4px 8px; border-radius: 6px; }
+  .butter .cover { background: var(--butter) radial-gradient(circle, var(--pink) 3px, transparent 4px) 0 0 / 22px 22px; color: var(--tomato); }
+  .pistachio .cover { background: var(--pistachio); color: #fff; }
+  .body { padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .meta { display: flex; gap: 10px; align-items: center; font-size: .85rem; color: var(--ink-soft); margin: 0; flex-wrap: wrap; }
+  h3 { margin: 0; font-family: var(--font-body); text-transform: none; font-weight: 600; font-size: 1.2rem; line-height: 1.3; }
+  h3 a { color: var(--ink); text-decoration: none; background: linear-gradient(var(--pink), var(--pink)) 0 100% / 0 40% no-repeat; transition: background-size .4s; }
+  .card:hover h3 a { background-size: 100% 40%; }
+  .body > p:not(.meta) { margin: 0; color: var(--ink-soft); font-size: .95rem; }
+</style>
