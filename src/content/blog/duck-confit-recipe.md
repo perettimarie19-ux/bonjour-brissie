@@ -1,6 +1,6 @@
 ---
 title: 'Duck confit at home: the south-west French classic, made easy'
-description: 'A simple duck confit recipe from the Périgord, with tips for finding duck legs and duck fat in Australia and serving it with garlic potatoes.'
+description: 'A simple duck confit recipe from south-west France, with tips for finding duck legs and duck fat in Australia and serving it with garlic potatoes.'
 pubDate: 2026-12-18
 category: recipes
 cover: 'Duck confit'
@@ -35,7 +35,7 @@ recipe:
     - 'To serve, crisp the legs skin-side down in a hot pan for 8 to 10 minutes, or roast at 200°C for about 20 minutes.'
 ---
 
-Where I come from, duck confit is not a restaurant dish. It's what you have in the cupboard. Families used to cook big batches in autumn and keep the legs in their own fat for months, ready for a quick dinner in winter.
+Across the south-west of France, from the Landes where my grandfather comes from to Gascony and the Périgord, duck confit is not a restaurant dish. It's what you have in the cupboard. Families used to cook big batches in autumn and keep the legs in their own fat for months, ready for a quick dinner in winter.
 
 The good news: it's one of the easiest French dishes to make at home. It takes time, but almost none of it is yours.
 
@@ -60,7 +60,7 @@ The full recipe is in the card above. The two things that really matter:
 
 ## What to serve with it
 
-In the Périgord, duck confit comes with **pommes sarladaises**, potatoes from Sarlat. Slice waxy potatoes, cook them slowly in a few spoonfuls of the duck fat until golden, then finish with chopped garlic and parsley.
+A classic partner is **[pommes sarladaises](../pommes-sarladaises-recipe/)**, garlic potatoes from Sarlat, in the Périgord. Slice waxy potatoes, cook them slowly in a few spoonfuls of the duck fat until golden, then finish with chopped garlic and parsley.
 
 For an Aussie summer, I'd go lighter: a big green salad with walnuts and a sharp mustard dressing. The acidity cuts through the richness, and it's lovely on a warm evening.
 

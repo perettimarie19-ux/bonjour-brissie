@@ -39,7 +39,7 @@ recipe:
 
 My grandfather, Papi Jacko, comes from the Landes, in south-west France. He was a chef in Paris and a master saucier in the great palace hotels, and today he still cooks magrets de canard, the way people do back home.
 
-So when I chose which duck recipe to share first, it had to be this one: the simplest, most south-west French way to cook duck.
+So when I chose which duck recipe to share first, it had to be this one: the simple, generous way they cook duck in the Landes. (If you want to know more about where he comes from, I wrote about [the Landes and its Basque neighbours](../landes-food-culture/).)
 
 ## What is a magret?
 
@@ -49,7 +49,7 @@ In France, a *magret* is the breast of a duck raised for foie gras, which makes 
 
 It sounds wrong, but it's the key. Putting the duck skin-side down in a cold pan lets the fat melt slowly before the skin browns. You end up with thin, crackly skin instead of a thick rubbery layer. Be patient: most of the cooking happens on the skin side.
 
-Don't throw away the fat you pour off. Keep it in a jar in the fridge and use it for [pommes sarladaises](../pommes-sarladaises-recipe/), the garlic potatoes that go with duck all over the south-west.
+Don't throw away the fat you pour off. Keep it in a jar in the fridge and use it to fry potatoes, like in my [pommes sarladaises](../pommes-sarladaises-recipe/) (a recipe from the Périgord, another duck-loving corner of the south-west).
 
 > **My tip:** rest the duck skin-side up, never skin-side down, or the juices will soften the crispy skin you worked so hard for.
 

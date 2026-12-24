@@ -23,9 +23,16 @@ Live site: https://perettimarie19-ux.github.io/bonjour-brissie/ (Astro, deployed
 - Recipes must be accurate and cookable: realistic quantities, temperatures and times. Write every duration as "N minutes" / "N hours" (the site turns them into timers). Start ingredients with the quantity when there is one (the site scales them).
 - Link to related posts already on the blog with relative links like `[duck confit](../duck-confit-recipe/)`.
 - Honesty, always:
-  - Personal anecdotes come ONLY from `STORIES.md` (read its rules). Facts about Marie that are true: grew up in a family that loves cooking; her grandfather Papi Jacko (from the Landes, still alive) was a chef in Paris and a master saucier in Parisian palace hotels, and she was his commis from a young age (big meals with friends, associations, Christmas, birthdays); French; lives in south-west France near the Périgord; digital marketer; worked on marketing for a Périgord gourmet hamper business; spent 4 months in Australia and worked in a pub in Canberra; is preparing to move to Brisbane. Do not invent anything else about her or her family (no extra memories, no names, no "my grandmother", no trips, no restaurants she visited, nothing about her grandfather beyond STORIES.md).
+  - Personal anecdotes come ONLY from `STORIES.md` (read its rules). Facts about Marie that are true: grew up in a family that loves cooking; her grandfather Papi Jacko (from the Landes, still alive) was a chef in Paris and a master saucier in Parisian palace hotels, and she was his commis from a young age (big meals with friends, associations, Christmas, birthdays); French; lives near Brive-la-Gaillarde (south-west France); digital marketer; worked on marketing for a Périgord gourmet hamper business; spent 4 months in Australia and worked in a pub in Canberra; is preparing to move to Brisbane. Do not invent anything else about her or her family (no extra memories, no names, no "my grandmother", no trips, no restaurants she visited, nothing about her grandfather beyond STORIES.md).
   - No made-up statistics, studies, prices or shop names.
   - Food safety warnings where needed (raw eggs, undercooked meat, allergens).
+
+## Regions: get them right
+
+- Papi Jacko and the family's cooking are from the **Landes**. Never describe him, his food or Marie's roots as Périgord. The Landes and the Périgord are different areas with different identities.
+- Always attribute a dish to its real region (pommes sarladaises = Périgord; garbure = Gascony; piperade, axoa, gâteau basque = Basque Country…).
+- The Basque Country is the Landes' neighbour, with its own culture and language: present them as neighbours and friendly rivals, never as the same thing.
+- Editorial priority: regularly feature dishes from the Landes (duck, poulet des Landes, asperges des sables, pastis landais, croustade, garbure) and from the Basque Country (piperade, axoa, gâteau basque, dishes with piment d'Espelette). Link to `landes-food-culture` when relevant.
 
 ## Photos
 
