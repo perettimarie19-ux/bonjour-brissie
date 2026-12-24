@@ -2,9 +2,15 @@
 title: 'Salade niçoise: the summer salad from Nice, the way locals make it'
 description: 'A classic salade niçoise with tuna, eggs, tomatoes, olives and anchovies. Gluten-free and dairy-free, and perfect for a hot Australian summer.'
 pubDate: 2026-12-23
-draft: true
 category: recipes
 cover: 'Salade niçoise'
+photo:
+  src: ../../assets/photos/salade-nicoise.jpg
+  alt: 'A salade niçoise with tuna, boiled eggs, black olives and tomatoes'
+  credit: 'Katrin Gilger'
+  source: 'https://commons.wikimedia.org/wiki/File:French_Salade_nicoise_(4520629066).jpg'
+  license: 'CC BY-SA 2.0'
+  licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/'
 keyword: salade nicoise recipe
 colour: pistachio
 diets: [gluten-free, dairy-free]

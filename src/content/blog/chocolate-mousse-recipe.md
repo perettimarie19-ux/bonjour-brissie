@@ -2,9 +2,15 @@
 title: 'French chocolate mousse with just 4 ingredients (and it''s gluten-free)'
 description: 'The classic French mousse au chocolat: dark chocolate, eggs, sugar and a pinch of salt. Naturally gluten-free, plus a vegan version with aquafaba.'
 pubDate: 2026-12-23
-draft: true
 category: recipes
 cover: 'Mousse au chocolat'
+photo:
+  src: ../../assets/photos/chocolate-mousse.jpg
+  alt: 'A glass of rich, airy dark chocolate mousse'
+  credit: 'jules / stonesoup'
+  source: 'https://commons.wikimedia.org/wiki/File:Chocolate_mousse_-_stonesoup.jpg'
+  license: 'CC BY 2.0'
+  licenseUrl: 'https://creativecommons.org/licenses/by/2.0/'
 keyword: french chocolate mousse recipe
 colour: pink
 diets: [vegetarian, gluten-free]
