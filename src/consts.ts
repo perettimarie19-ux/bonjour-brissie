@@ -12,6 +12,16 @@ export const CATEGORIES = {
 } as const;
 export type CategoryKey = keyof typeof CATEGORIES;
 
+export const REGIONS = {
+  landes: 'Landes',
+  'basque-country': 'Basque Country',
+  gascony: 'Gascony',
+  perigord: 'Périgord',
+  provence: 'Provence',
+  brittany: 'Brittany',
+} as const;
+export type RegionKey = keyof typeof REGIONS;
+
 export const DIETS = {
   vegetarian: { label: 'Vegetarian', short: 'V', schema: 'https://schema.org/VegetarianDiet' },
   vegan: { label: 'Vegan', short: 'VG', schema: 'https://schema.org/VeganDiet' },

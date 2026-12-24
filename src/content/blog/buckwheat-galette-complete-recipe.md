@@ -2,6 +2,7 @@
 title: 'Galette complète: Brittany''s gluten-free buckwheat crêpe with ham, egg and cheese'
 description: 'How to make a galette complète, the savoury buckwheat crêpe from Brittany. Naturally gluten-free when made with 100% buckwheat flour.'
 pubDate: 2026-12-23
+region: brittany
 category: recipes
 cover: 'Galette complète'
 photo:

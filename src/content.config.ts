@@ -23,6 +23,7 @@ const blog = defineCollection({
       })
       .optional(),
     colour: z.enum(['tomato', 'pink', 'butter', 'pistachio']).default('pink'),
+    region: z.enum(['landes', 'basque-country', 'gascony', 'perigord', 'provence', 'brittany']).optional(),
     diets: z.array(z.enum(['vegetarian', 'vegan', 'gluten-free', 'dairy-free'])).default([]),
     draft: z.boolean().default(false),
     recipe: z

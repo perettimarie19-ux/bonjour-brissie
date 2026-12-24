@@ -6,7 +6,7 @@ import PostCard from '../../components/PostCard.astro';
 import DietBadges from '../../components/DietBadges.astro';
 import PhotoCredit from '../../components/PhotoCredit.astro';
 import { getPosts } from '../../lib';
-import { AUTHOR, CATEGORIES, DIETS, PORTFOLIO_URL, SITE_TITLE, url } from '../../consts';
+import { AUTHOR, CATEGORIES, DIETS, PORTFOLIO_URL, REGIONS, SITE_TITLE, url } from '../../consts';
 import { withQty, withTimers, baseServings } from '../../recipe';
 
 export async function getStaticPaths() {
@@ -40,7 +40,7 @@ const recipe = r && {
   '@context': 'https://schema.org', '@type': 'Recipe', name: d.title, description: d.description,
   author: { '@type': 'Person', name: AUTHOR }, datePublished: d.pubDate.toISOString(), ...(imgUrl ? { image: imgUrl } : {}),
   prepTime: r.prepTime, cookTime: r.cookTime, totalTime: r.totalTime, recipeYield: r.servings,
-  recipeCuisine: 'French', recipeCategory: r.course, keywords: d.keyword,
+  recipeCuisine: d.region ? `French (${REGIONS[d.region]})` : 'French', recipeCategory: r.course, keywords: d.keyword,
   ...(d.diets.length ? { suitableForDiet: d.diets.map((k) => DIETS[k].schema) } : {}),
   recipeIngredient: r.ingredients,
   recipeInstructions: r.steps.map((text) => ({ '@type': 'HowToStep', text })),
@@ -53,7 +53,7 @@ const serves = r ? baseServings(r.servings) : 0;
     <header class={`post-head ${d.colour}`} class:list={{ 'has-photo': d.photo }}>
       <div class="wrap head-grid">
         <div class="head-text">
-          <nav class="crumbs" aria-label="Breadcrumb"><a href={url()}>Home</a> / <a href={url(`category/${d.category}/`)}>{CATEGORIES[d.category].label}</a></nav>
+          <nav class="crumbs" aria-label="Breadcrumb"><a href={url()}>Home</a> / <a href={url(`category/${d.category}/`)}>{CATEGORIES[d.category].label}</a>{d.region && <> · <a href={(d.region === 'landes' || d.region === 'basque-country') ? url('landes-basque/') : url('blog/')}>{REGIONS[d.region]}</a></>}</nav>
           <h1>{d.title}</h1>
           <p class="desc">{d.description}</p>
           <DietBadges diets={d.diets} size="large" />

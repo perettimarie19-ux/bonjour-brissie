@@ -2,6 +2,7 @@
 title: 'Ratatouille: the French summer stew that happens to be vegan and gluten-free'
 description: 'An easy oven-baked ratatouille made with Australian summer vegetables. Naturally vegan, gluten-free and dairy-free, and even better the next day.'
 pubDate: 2026-12-20
+region: provence
 category: recipes
 cover: 'Ratatouille'
 photo:

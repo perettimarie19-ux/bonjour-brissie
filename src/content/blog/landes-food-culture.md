@@ -2,6 +2,7 @@
 title: 'The Landes: where my grandfather comes from, and why its food is so good'
 description: 'Pine forests, surf beaches, duck, white asparagus and Armagnac: a guide to the food and traditions of the Landes, and its Basque neighbours.'
 pubDate: 2026-12-24
+region: landes
 category: traditions
 cover: 'The Landes'
 photo:

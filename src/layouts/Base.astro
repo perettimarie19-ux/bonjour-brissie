@@ -49,6 +49,7 @@ const path = Astro.url.pathname;
           {Object.entries(CATEGORIES).map(([k, c]) => (
             <a href={url(`category/${k}/`)} aria-current={path.includes(`/category/${k}/`) ? 'page' : undefined}>{c.label}</a>
           ))}
+          <a href={url('landes-basque/')} aria-current={path.includes('/landes-basque/') ? 'page' : undefined}>Landes &amp; Basque</a>
           <a href={url('eat-out/')} aria-current={path.includes('/eat-out/') ? 'page' : undefined}>Eat out</a>
           <a href={url('about/')} aria-current={path.includes('/about/') ? 'page' : undefined}>About</a>
         </nav>

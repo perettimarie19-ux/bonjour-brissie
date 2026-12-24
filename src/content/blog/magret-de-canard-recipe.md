@@ -2,6 +2,7 @@
 title: 'Magret de canard: pan-seared duck breast the way they cook it in the Landes'
 description: 'How to cook duck breast like in south-west France: crispy skin, pink inside, and a red wine pepper sauce or a sweet fig sauce. Ready in 30 minutes.'
 pubDate: 2026-12-24
+region: landes
 category: recipes
 cover: 'Magret de canard'
 photo:

@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+import DietFilter from '../components/DietFilter.astro';
+import { getPosts } from '../lib';
+import { url } from '../consts';
+const posts = await getPosts();
+const landes = posts.filter((p) => p.data.region === 'landes');
+const basque = posts.filter((p) => p.data.region === 'basque-country');
+---
+<Base title="Landes & Basque Country recipes" description="Recipes and food traditions from the Landes and the Basque Country, the corner of south-west France my grandfather comes from, adapted for Australian kitchens.">
+  <section class="head">
+    <div class="checker-side" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="label">Both sides of the Adour</p>
+      <h1>Landes &amp; Basque Country</h1>
+      <p class="lead">My grandfather, Papi Jacko, is Landais. This is the food of his corner of France: duck and pine forests on one side of the Adour river, peppers and piment d'Espelette on the other. Two proud neighbours, two cuisines, one very happy table.</p>
+      <p><a class="btn ghost" href={url('blog/landes-food-culture/')}>Discover the Landes</a></p>
+    </div>
+  </section>
+  <section><div class="wrap">
+    <DietFilter target="#lb" noun="posts" />
+    <div id="lb">
+      <h2 class="region"><span>Landes</span></h2>
+      <div class="grid">{landes.map((p) => <PostCard post={p} />)}</div>
+      <h2 class="region"><span>Basque Country</span></h2>
+      <div class="grid">{basque.map((p) => <PostCard post={p} />)}</div>
+    </div>
+  </div></section>
+</Base>
+<style>
+  .head { position: relative; background: var(--butter); border-bottom: 2px solid var(--tomato); padding-left: 40px; }
+  .checker-side { position: absolute; left: 0; top: 0; bottom: 0; width: 40px; background: var(--checker); background-size: 40px 40px; }
+  .lead { font-size: 1.15rem; max-width: 60ch; }
+  .region { display: flex; align-items: center; gap: 16px; margin: 40px 0 22px; }
+  .region::after { content: ''; flex: 1; height: 10px; background: var(--checker); background-size: 10px 10px; border-radius: 4px; }
+  #lb > .region:first-child { margin-top: 0; }
+</style>

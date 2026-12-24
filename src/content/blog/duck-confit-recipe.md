@@ -2,6 +2,7 @@
 title: 'Duck confit at home: the south-west French classic, made easy'
 description: 'A simple duck confit recipe from south-west France, with tips for finding duck legs and duck fat in Australia and serving it with garlic potatoes.'
 pubDate: 2026-12-18
+region: gascony
 category: recipes
 cover: 'Duck confit'
 photo:

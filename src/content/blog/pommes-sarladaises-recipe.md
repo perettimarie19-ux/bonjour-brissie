@@ -2,6 +2,7 @@
 title: 'Pommes sarladaises: Périgord potatoes cooked in duck fat with garlic and parsley'
 description: 'The famous garlic potatoes from Sarlat, in the Périgord, cooked in duck fat until golden. Gluten-free, dairy-free and ready in under an hour.'
 pubDate: 2026-12-23
+region: perigord
 category: recipes
 cover: 'Pommes sarladaises'
 photo:
