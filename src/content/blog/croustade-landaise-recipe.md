@@ -3,6 +3,7 @@ title: 'Croustade: the crisp apple and Armagnac tart from the Landes and Gascony
 description: 'An easy croustade made with filo pastry, apples and Armagnac: the paper-thin, crunchy apple tart of the Landes and Gascony.'
 pubDate: 2026-12-24
 region: landes
+draft: true
 category: recipes
 cover: 'Croustade'
 keyword: croustade recipe

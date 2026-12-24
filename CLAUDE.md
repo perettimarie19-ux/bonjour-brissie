@@ -40,7 +40,7 @@ Live site: https://perettimarie19-ux.github.io/bonjour-brissie/ (Astro, deployed
 - Only free-licence photos with attribution. Use the Wikimedia Commons API (`https://commons.wikimedia.org/w/api.php`, `generator=categorymembers` on categories like `Category:<Dish name>`, `prop=imageinfo`, `iiprop=url|extmetadata`, `iiurlwidth=1280`, send a User-Agent header, wait 2 seconds between requests; on HTTP 429 wait and retry).
 - Accept only these licences: CC0, Public domain, CC BY, CC BY-SA. Record author, licence, licence URL and the file page URL in the `photo` frontmatter (see existing posts).
 - The photo must clearly show the dish (not a different dish, not a menu, no people's faces). Save it as `src/assets/photos/<dish-slug>.jpg`.
-- Never use photos from restaurants, Instagram, Pinterest, other blogs or stock sites without a free licence. If no good free photo exists, leave `photo` out: the site shows a typographic cover.
+- Never use photos from restaurants, Instagram, Pinterest, other blogs or stock sites without a free licence. Every recipe MUST have a photo before it is published (Marie's rule). If you can't find a good free photo for a dish, pick another dish instead. If a recipe is written but its photo is missing, set `draft: true` in its frontmatter so it stays offline.
 
 ## Never
 

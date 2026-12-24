@@ -2,6 +2,7 @@
 title: 'French chocolate mousse with just 4 ingredients (and it''s gluten-free)'
 description: 'The classic French mousse au chocolat: dark chocolate, eggs, sugar and a pinch of salt. Naturally gluten-free, plus a vegan version with aquafaba.'
 pubDate: 2026-12-23
+draft: true
 category: recipes
 cover: 'Mousse au chocolat'
 keyword: french chocolate mousse recipe
