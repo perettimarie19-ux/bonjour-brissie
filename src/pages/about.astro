@@ -3,13 +3,20 @@ import Base from '../layouts/Base.astro';
 import { AUTHOR, PORTFOLIO_URL, url } from '../consts';
 const person = { '@context': 'https://schema.org', '@type': 'Person', name: AUTHOR, jobTitle: 'Digital marketer', url: PORTFOLIO_URL };
 ---
-<Base title="About" description="Who's behind Bonjour Brissie: Marie, a French digital marketer moving to Brisbane, sharing French recipes and the marketing behind the blog." jsonLd={person}>
+<Base title="About" description="Marie grew up as the commis of her grandfather Papi Jacko, a master saucier in Parisian palace hotels. Now a digital marketer moving to Brisbane, she shares French recipes for Australian kitchens." jsonLd={person}>
   <section><div class="wrap narrow">
     <p class="label">Enchantée !</p>
-    <h1>Hi, I'm Marie.</h1>
-    <p class="lead">I'm French, I'm a digital marketer, and I'm moving to Brisbane.</p>
-    <p>I live in south-west France, not far from the Périgord, where duck, walnuts and truffles are part of everyday conversation. I've also worked on the marketing of a Périgord gourmet hamper business, so French food is both my comfort zone and part of my job.</p>
-    <p>I already spent four months in Australia (and pulled a lot of pints in a pub in Canberra). Ever since, I've wanted to come back. While I get ready to move to Brisbane, this blog is my way of bringing the two together: French recipes and traditions, rewritten for Australian seasons, shops and kitchens.</p>
+    <h1>I learned to cook as Papi Jacko's commis.</h1>
+    <p class="lead">My grandfather, Papi Jacko, comes from the Landes, in the south-west of France. He became a chef in Paris, and a master saucier in the kitchens of the great Parisian palace hotels.</p>
+    <p>In a French kitchen, the saucier is the one trusted with the sauces. It's the part of French cooking that asks for the most patience and forgives the least. One minute too long on the heat, one knob of butter too many, and it's gone.</p>
+    <p>His thing has always been slow dishes in sauce, like a venison civet in a deep red wine and black pepper sauce. And he still cooks his duck magrets, the way people do in the Landes.</p>
+    <p>I grew up in his kitchen. Long before I could see over the bench, I was his <em>commis</em>, his little kitchen hand. Big lunches with his friends, meals cooked for local associations, every Christmas, every birthday: there was always a pot on the stove, and there was always a job for me.</p>
+    <p>And there was always the same sentence, repeated again and again: <strong>« Il faut nettoyer son plan de travail. »</strong> You have to keep your bench clean. I must have heard it a thousand times. It took me years to understand it was never only about the bench. It's about respect: for the food, for the people you cook for, and for the work itself.</p>
+    <blockquote class="quote">« Il faut nettoyer son plan de travail. »<span>Papi Jacko, every single time</span></blockquote>
+    <p>When I told him I wanted to move to Australia, he didn't hesitate. He thinks it's a great thing to go to the other side of the world and keep doing what I love. So that's what this blog is: everything he taught me, packed in my suitcase, and rewritten one recipe at a time for Australian kitchens.</p>
+    <h2>From the Périgord to Brisbane</h2>
+    <p>Today I live in south-west France, not far from the Périgord, where duck, walnuts and truffles are part of everyday conversation. I'm a digital marketer, and I've worked on the marketing of a Périgord gourmet hamper business, so French food is both my comfort zone and part of my job.</p>
+    <p>I already spent four months in Australia (and pulled a lot of pints in a pub in Canberra). Ever since, I've wanted to come back. While I get ready to move to Brisbane, this blog is my way of bringing the two together: the French recipes I grew up with, rewritten for Australian seasons, shops and kitchens.</p>
     <h2>Why "Behind the blog"?</h2>
     <p>Because this site is also a live marketing project. I'm building it the way I'd build a brand for a client: keyword research, on-page SEO, Google Analytics 4 tracking, Search Console, and small Google Ads tests. In the <a href={url('category/behind-the-blog/')}>Behind the blog</a> section I share the strategy and the real numbers, good or bad.</p>
     <p>If you're hiring a digital marketer in Brisbane, have a look at <a href={PORTFOLIO_URL} data-track="portfolio_click">my portfolio</a>. I'd love to have a chat (over a coffee, or a croissant).</p>
@@ -19,5 +26,7 @@ const person = { '@context': 'https://schema.org', '@type': 'Person', name: AUTH
 <style>
   .narrow { max-width: 760px; }
   .lead { font-size: 1.3rem; font-family: var(--font-title); font-weight: 600; color: var(--ink); text-transform: none; }
+  .quote { margin: 36px 0; padding: 26px 28px; background: var(--butter); border: 2px solid var(--tomato); border-radius: var(--radius); font-family: var(--font-title); text-transform: uppercase; color: var(--tomato); font-size: clamp(1.2rem, 2.6vw, 1.6rem); line-height: 1.2; transform: rotate(-1deg); box-shadow: 8px 8px 0 var(--pink); }
+  .quote span { display: block; margin-top: 10px; font-family: var(--font-label); font-size: .8rem; letter-spacing: .06em; color: var(--ink-soft); }
   .ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
 </style>
