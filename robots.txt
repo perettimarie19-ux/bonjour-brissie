@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://perettimarie19-ux.github.io/bonjour-brissie/sitemap-index.xml
